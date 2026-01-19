@@ -3,8 +3,8 @@ main = "src/index.js"
 compatibility_date = "2024-01-01"
 
 [vars]
-# Default channel name (without #)
-DEFAULT_CHANNEL = "net-pr-alert"
+# Default channel name (without #) - customize for your organization
+DEFAULT_CHANNEL = "general"
 
 # These should be set as secrets, not here!
 # Run: wrangler secret put SLACK_BOT_TOKEN
