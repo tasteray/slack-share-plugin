@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Extension Icons</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 { color: #333; }
+    .icon-preview {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .icon-item {
+      text-align: center;
+    }
+    .icon-item canvas {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+    .icon-item p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+    button {
+      margin: 10px 10px 10px 0;
+      padding: 12px 24px;
+      font-size: 14px;
+      background: #4E74FA;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3D5FE0;
+    }
+    .instructions {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    .instructions ol {
+      padding-left: 20px;
+    }
+    .instructions li {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Generate Extension Icons</h1>
+  <p>This tool generates the PNG icons for the Slack Share extension.</p>
+  
+  <div class="icon-preview" id="iconPreview"></div>
+  
+  <div>
+    <button onclick="downloadAll()">📥 Download All Icons</button>
+  </div>
+  
+  <div class="instructions">
+    <h3>Instructions:</h3>
+    <ol>
+      <li>Click "Download All Icons" to save icon16.png, icon48.png, and icon128.png</li>
+      <li>Move the downloaded files to the <code>extension/icons/</code> folder</li>
+      <li>Replace any existing icon files</li>
+    </ol>
+  </div>
+
+  <script>
+    const sizes = [16, 48, 128];
+    
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const scale = size / 128;
+      
+      // Background
+      ctx.fillStyle = '#4E74FA';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.2);
+      ctx.fill();
+      
+      // Gradient overlay
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, 'rgba(236, 156, 212, 0.3)');
+      gradient.addColorStop(1, 'rgba(78, 116, 250, 0)');
+      ctx.fillStyle = gradient;
+      ctx.fill();
+      
+      // Draw send icon (paper plane)
+      ctx.save();
+      ctx.translate(size * 0.5, size * 0.5);
+      ctx.scale(scale, scale);
+      
+      // Paper plane
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.moveTo(-40, 0);
+      ctx.lineTo(40, -30);
+      ctx.lineTo(10, 0);
+      ctx.lineTo(40, 30);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Inner detail
+      ctx.fillStyle = 'rgba(78, 116, 250, 0.3)';
+      ctx.beginPath();
+      ctx.moveTo(10, 0);
+      ctx.lineTo(40, -30);
+      ctx.lineTo(40, 30);
+      ctx.closePath();
+      ctx.fill();
+      
+      ctx.restore();
+    }
+    
+    // Create previews
+    const preview = document.getElementById('iconPreview');
+    const canvases = {};
+    
+    sizes.forEach(size => {
+      const container = document.createElement('div');
+      container.className = 'icon-item';
+      
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvases[size] = canvas;
+      
+      drawIcon(canvas, size);
+      
+      container.appendChild(canvas);
+      container.innerHTML += `<p>icon${size}.png</p>`;
+      preview.appendChild(container);
+    });
+    
+    function downloadAll() {
+      sizes.forEach(size => {
+        const canvas = canvases[size];
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>

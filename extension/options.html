@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slack Share - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <svg class="logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="currentColor"/>
+        </svg>
+        <div class="header-text">
+          <h1>Slack Share</h1>
+          <p>Extension Settings</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- Connection Settings -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon">🔌</div>
+          <div>
+            <h2>Connection Settings</h2>
+            <p>Configure your Cloudflare Worker connection</p>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="form-group">
+            <label for="workerUrl">Worker URL</label>
+            <input type="url" id="workerUrl" placeholder="https://your-worker.your-subdomain.workers.dev">
+            <span class="hint">The URL of your deployed Cloudflare Worker</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="apiKey">API Key</label>
+            <div class="input-with-toggle">
+              <input type="password" id="apiKey" placeholder="Your API key">
+              <button type="button" class="toggle-visibility" id="toggleApiKey">
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <span class="hint">The API key you set when deploying the worker</span>
+          </div>
+          
+          <button class="btn btn-secondary" id="testConnection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Test Connection
+          </button>
+          <div class="connection-status hidden" id="connectionStatus"></div>
+        </div>
+      </section>
+
+      <!-- Channel Settings -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon">📢</div>
+          <div>
+            <h2>Channel Settings</h2>
+            <p>Set your default Slack channel</p>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="form-group">
+            <label for="defaultChannel">Default Channel</label>
+            <div class="select-wrapper">
+              <select id="defaultChannel">
+                <option value="">Connect to load channels...</option>
+              </select>
+              <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            <span class="hint">The channel that will be pre-selected when sharing</span>
+          </div>
+          
+          <button class="btn btn-secondary" id="refreshChannels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            Refresh Channels
+          </button>
+        </div>
+      </section>
+
+      <!-- Behavior Settings -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon">⚙️</div>
+          <div>
+            <h2>Behavior</h2>
+            <p>Configure how the extension works</p>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="toggle-group">
+            <div class="toggle-info">
+              <span class="toggle-label">Context Menu</span>
+              <span class="toggle-hint">Add "Share to Slack" to right-click menu</span>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="enableContextMenu">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          
+          <div class="divider"></div>
+          
+          <div class="shortcut-info">
+            <div class="shortcut-label">
+              <span>Keyboard Shortcut</span>
+              <span class="shortcut-hint">Quick share with default channel (no popup)</span>
+            </div>
+            <div class="shortcut-keys">
+              <kbd>Ctrl</kbd>
+              <span>+</span>
+              <kbd>Shift</kbd>
+              <span>+</span>
+              <kbd>S</kbd>
+            </div>
+            <a href="chrome://extensions/shortcuts" class="shortcut-link" id="openShortcuts">
+              Change shortcut
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theme Settings -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon">🎨</div>
+          <div>
+            <h2>Appearance</h2>
+            <p>Customize the look and feel</p>
+          </div>
+        </div>
+        
+        <div class="card-body">
+          <div class="theme-selector">
+            <button class="theme-option" data-theme="light" id="themeLightBtn">
+              <div class="theme-preview theme-preview-light">
+                <div class="preview-header"></div>
+                <div class="preview-content">
+                  <div class="preview-line"></div>
+                  <div class="preview-line short"></div>
+                </div>
+              </div>
+              <span>Light</span>
+            </button>
+            <button class="theme-option" data-theme="dark" id="themeDarkBtn">
+              <div class="theme-preview theme-preview-dark">
+                <div class="preview-header"></div>
+                <div class="preview-content">
+                  <div class="preview-line"></div>
+                  <div class="preview-line short"></div>
+                </div>
+              </div>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Slack Share Extension v1.0.0</p>
+      <p class="footer-hint">Settings are automatically saved</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+      <span class="toast-icon" id="toastIcon">✓</span>
+      <span class="toast-message" id="toastMessage">Settings saved</span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

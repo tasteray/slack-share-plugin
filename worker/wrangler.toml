@@ -1,0 +1,11 @@
+name = "slack-share-proxy"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+# Default channel name (without #)
+DEFAULT_CHANNEL = "insights-bot-testing"
+
+# These should be set as secrets, not here!
+# Run: wrangler secret put SLACK_BOT_TOKEN
+# Run: wrangler secret put API_KEY
