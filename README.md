@@ -1,209 +1,229 @@
 # Slack Share Extension
 
-A Chrome/Chromium extension that lets you share URLs and screenshots to Slack with one click.
+A Chrome/Chromium extension that lets you share URLs and screenshots to Slack with one click. Perfect for teams who need to quickly share interesting finds, report issues, or collaborate on web content.
 
-![Extension Preview](docs/preview.png)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ## Features
 
 - 📸 **One-click sharing** - Share the current page URL with a screenshot to Slack
 - 📢 **Dynamic channels** - Fetches available channels from your Slack workspace
 - 💬 **Optional notes** - Add a personal note to your shares
-- 🌙 **Dark mode** - Light and dark themes with your brand colors
+- 🌙 **Dark mode** - Light and dark themes
 - ⌨️ **Keyboard shortcut** - Quick share with `Ctrl+Shift+S` (configurable)
 - 🖱️ **Context menu** - Right-click to share (optional)
 - 🔒 **Secure** - Bot token stored server-side in Cloudflare Worker
+- 🌐 **Cross-browser** - Works on Chrome, Vivaldi, Edge, Brave, and other Chromium browsers
 
 ## Architecture
 
 ```
 ┌──────────────────┐      ┌─────────────────────┐      ┌─────────────┐
 │  Browser         │      │  Cloudflare Worker  │      │  Slack API  │
-│  Extension       │ ───► │  (proxy)            │ ───► │             │
+│  Extension       │ ───► │  (your deployment)  │ ───► │             │
 │                  │      │                     │      │             │
 │ • Captures URL   │      │ • Holds Bot Token   │      │ • Receives  │
-│ • Takes screenshot│      │ • Validates request │      │   message   │
+│ • Takes screenshot│     │ • Validates request │      │   message   │
 │ • Sends to worker│      │ • Uploads to Slack  │      │ • Stores    │
 └──────────────────┘      └─────────────────────┘      │   file      │
                                                        └─────────────┘
 ```
 
-## Setup Instructions
+The Cloudflare Worker acts as a secure proxy, keeping your Slack Bot Token safe on the server side rather than exposing it in the browser extension.
+
+## Quick Start
 
 ### Prerequisites
 
-1. **Slack App** with a Bot Token (`xoxb-...`) and these scopes:
+1. **Slack App** with a Bot Token and required scopes
+2. **Cloudflare Account** (free tier works)
+3. **Node.js** (v18+)
+
+### 1. Create a Slack App
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App**
+2. Choose **From scratch**, give it a name, and select your workspace
+3. Go to **OAuth & Permissions** and add these **Bot Token Scopes**:
    - `chat:write` - Post messages
    - `files:write` - Upload screenshots
    - `channels:read` - List public channels
    - `groups:read` - List private channels (optional)
+4. Click **Install to Workspace** and authorize
+5. Copy the **Bot User OAuth Token** (starts with `xoxb-`)
 
-2. **Cloudflare Account** (free tier works)
+### 2. Deploy the Cloudflare Worker
 
-3. **Node.js** (v18+) installed
+```bash
+# Clone this repository
+git clone https://github.com/your-org/slack-share-extension.git
+cd slack-share-extension/worker
 
-### Step 1: Deploy the Cloudflare Worker
+# Install dependencies
+npm install
 
-1. Navigate to the worker directory:
-   ```bash
-   cd worker
-   ```
+# Login to Cloudflare
+npx wrangler login
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+# Set your secrets
+npx wrangler secret put SLACK_BOT_TOKEN    # Paste your xoxb-... token
+npx wrangler secret put API_KEY            # Generate one: openssl rand -hex 32
 
-3. Login to Cloudflare (if not already):
-   ```bash
-   npx wrangler login
-   ```
+# Deploy
+npm run deploy
+```
 
-4. Set your secrets:
-   ```bash
-   # Your Slack Bot Token (starts with xoxb-)
-   npx wrangler secret put SLACK_BOT_TOKEN
-   
-   # Generate a random API key for the extension
-   # You can use: openssl rand -hex 32
-   npx wrangler secret put API_KEY
-   ```
+Note the worker URL (e.g., `https://slack-share-proxy.your-subdomain.workers.dev`)
 
-5. Deploy the worker:
-   ```bash
-   npm run deploy
-   ```
+### 3. Generate Extension Icons
 
-6. Note the worker URL (e.g., `https://slack-share-proxy.your-subdomain.workers.dev`)
+Open `extension/icons/generate-icons.html` in a browser and download the icons, OR:
 
-### Step 2: Generate Extension Icons
+```bash
+cd extension/icons
+npm install canvas
+node create-icons.js
+```
 
-1. Open `extension/icons/generate-icons.html` in a browser
-2. Click "Download All Icons"
-3. Move the downloaded PNG files to `extension/icons/`
+### 4. Install the Extension
 
-### Step 3: Install the Extension
-
-#### For Chrome:
-1. Open `chrome://extensions/`
-2. Enable "Developer mode" (top right toggle)
-3. Click "Load unpacked"
+1. Open `chrome://extensions/` (or `vivaldi://extensions/`, `edge://extensions/`)
+2. Enable **Developer mode**
+3. Click **Load unpacked**
 4. Select the `extension` folder
 
-#### For Vivaldi:
-1. Open `vivaldi://extensions/`
-2. Enable "Developer mode"
-3. Click "Load unpacked"
-4. Select the `extension` folder
+### 5. Configure
 
-#### For Edge:
-1. Open `edge://extensions/`
-2. Enable "Developer mode"
-3. Click "Load unpacked"
-4. Select the `extension` folder
-
-### Step 4: Configure the Extension
-
-1. Click the extension icon in the toolbar
-2. If it shows "Setup Required", click "Open Settings"
-3. Enter:
-   - **Worker URL**: Your Cloudflare Worker URL
-   - **API Key**: The API key you set in step 1.4
-4. Click "Test Connection" to verify
+1. Click the extension icon
+2. Go to Settings
+3. Enter your **Worker URL** and **API Key**
+4. Test the connection
 5. Select your default channel
-6. Configure optional settings (context menu, theme)
+
+## Configuration
+
+### Worker Configuration
+
+Edit `worker/wrangler.toml` to customize:
+
+```toml
+[vars]
+DEFAULT_CHANNEL = "general"  # Your default channel name
+```
+
+### Extension Settings
+
+Available in the Options page:
+
+| Setting | Description |
+|---------|-------------|
+| Worker URL | Your deployed Cloudflare Worker URL |
+| API Key | The API key you set when deploying |
+| Default Channel | Pre-selected channel when sharing |
+| Context Menu | Enable/disable right-click "Share to Slack" |
+| Theme | Light or Dark mode |
 
 ## Usage
 
-### Method 1: Popup (Recommended)
-1. Navigate to any webpage
-2. Click the Slack Share icon in the toolbar
-3. Select a channel (or use default)
-4. Add an optional note
-5. Click "Share"
+### Method 1: Popup
+Click the extension icon → Select channel → Add optional note → Share
 
 ### Method 2: Keyboard Shortcut
-1. Press `Ctrl+Shift+S` (or `Cmd+Shift+S` on Mac)
-2. Instantly shares to your default channel
+Press `Ctrl+Shift+S` (or `Cmd+Shift+S` on Mac) for instant share to default channel
 
 ### Method 3: Context Menu
-1. Right-click anywhere on a page
-2. Click "Share to Slack"
-3. Instantly shares to your default channel
+Right-click → "Share to Slack" for instant share to default channel
 
-## Customization
+## Distributing to Your Team
 
-### Changing the Keyboard Shortcut
-1. Go to `chrome://extensions/shortcuts`
-2. Find "Slack Share"
-3. Click the pencil icon next to "Share current page to Slack"
-4. Press your desired shortcut
+### Option A: Share the Extension Folder
 
-### Changing Default Channel
-1. Click extension icon → Options (gear icon)
-2. Or right-click extension icon → "Options"
-3. Select new default channel from dropdown
+1. Customize defaults in the code if desired (worker URL, default channel)
+2. Generate icons
+3. Zip the `extension` folder
+4. Share with your team along with the `INSTALL.md` guide
 
-## Troubleshooting
+### Option B: Pre-configure for Your Org
 
-### "Failed to capture screenshot"
-- Some pages (like `chrome://` pages) don't allow screenshots
-- Try on a regular webpage
+Edit the `DEFAULT_SETTINGS` in `extension/background.js`, `popup.js`, and `options.js`:
 
-### "Failed to load channels"
-- Ensure your Slack bot is invited to the channels you want to see
-- Check that the bot has `channels:read` scope
-- For private channels, ensure bot has `groups:read` and is a member
-
-### "Invalid API key"
-- Double-check the API key in extension settings matches what you set in the worker
-- API keys are case-sensitive
-
-### "Connection failed: Could not reach worker URL"
-- Verify the Worker URL is correct
-- Ensure the worker is deployed (`npm run deploy` in worker folder)
+```javascript
+const DEFAULT_SETTINGS = {
+  workerUrl: 'https://your-worker.your-subdomain.workers.dev',
+  apiKey: '', // Leave empty for users to enter, or pre-fill
+  defaultChannel: 'your-channel',
+  // ...
+};
+```
 
 ## Development
 
 ### Local Worker Development
+
 ```bash
 cd worker
 npm run dev
 ```
-This starts a local worker at `http://localhost:8787`
 
-### Reloading the Extension
-After making changes to extension files:
+Starts a local worker at `http://localhost:8787`
+
+### Extension Development
+
+After making changes:
 1. Go to `chrome://extensions/`
-2. Click the refresh icon on the Slack Share extension
+2. Click the refresh icon on the extension
 
-## Security Notes
+## Security Considerations
 
-- The Slack Bot Token is stored securely in Cloudflare Worker secrets
-- The extension only stores the Worker URL and API key
-- API key provides basic protection against unauthorized use
-- For additional security, consider adding IP allowlisting to your worker
+- **Bot Token**: Stored securely in Cloudflare Worker secrets, never exposed to browsers
+- **API Key**: Provides basic authentication between extension and worker
+- **Permissions**: Extension only requests minimal permissions needed
+
+For additional security:
+- Use a strong, randomly generated API key
+- Consider adding IP allowlisting to your Cloudflare Worker
+- Regularly rotate your API key and Slack token
+
+## Troubleshooting
+
+### "Failed to capture screenshot"
+Some pages don't allow screenshots (`chrome://` pages, some secure sites). Try a regular webpage.
+
+### "Failed to load channels"
+Ensure your Slack bot is invited to the channels and has `channels:read` scope.
+
+### "Invalid API key"
+Check that the API key in extension settings matches what you set in the worker.
+
+### "Connection failed"
+Verify the Worker URL is correct and the worker is deployed.
 
 ## File Structure
 
 ```
-slack-share-plugin/
+slack-share-extension/
 ├── extension/
-│   ├── manifest.json      # Extension configuration
+│   ├── manifest.json      # Chrome Extension Manifest V3
 │   ├── background.js      # Service worker
-│   ├── popup.html/js/css  # Share popup UI
-│   ├── options.html/js/css # Settings page
+│   ├── popup.*            # Share popup UI
+│   ├── options.*          # Settings page
 │   └── icons/             # Extension icons
-│
 ├── worker/
 │   ├── wrangler.toml      # Cloudflare config
 │   ├── package.json       # Dependencies
-│   └── src/
-│       └── index.js       # Worker code
-│
+│   └── src/index.js       # Worker code
+├── INSTALL.md             # User installation guide
+├── LICENSE                # MIT License
 └── README.md              # This file
 ```
 
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
 ## License
 
-Internal use only - Tasteray
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Credits
+
+Created by [Tasteray](https://tasteray.com)

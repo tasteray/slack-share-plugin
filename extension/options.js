@@ -21,7 +21,7 @@ const elements = {
   toastMessage: document.getElementById('toastMessage'),
 };
 
-// Default settings
+// Default settings - Tasteray internal configuration
 const DEFAULT_SETTINGS = {
   workerUrl: 'https://slack-share-proxy.tasteray.workers.dev',
   apiKey: '',

@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2024-01-01"
 
 [vars]
-# Default channel name (without #)
+# Default channel name (without #) - Tasteray internal
 DEFAULT_CHANNEL = "net-pr-alert"
 
 # These should be set as secrets, not here!

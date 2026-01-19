@@ -1,4 +1,4 @@
-# Slack Share Extension - Installation Guide
+# Slack Share Extension - User Installation Guide
 
 This guide will help you install the Slack Share extension on your browser.
 
@@ -16,9 +16,9 @@ This guide will help you install the Slack Share extension on your browser.
 
 ## Installation Steps
 
-### Step 1: Download the Extension
+### Step 1: Get the Extension Files
 
-Download and unzip the `slack-share-extension.zip` file to a folder on your computer.
+Download and unzip the extension files to a folder on your computer.
 
 > 💡 **Tip:** Choose a permanent location (e.g., `Documents/slack-share-extension`). Don't delete this folder after installation - the browser needs it to run the extension.
 
@@ -31,17 +31,15 @@ Download and unzip the `slack-share-extension.zip` file to a folder on your comp
 1. Open Chrome and go to `chrome://extensions/`
 2. Enable **Developer mode** (toggle in the top-right corner)
 3. Click **Load unpacked**
-4. Select the `extension` folder you unzipped
+4. Select the `extension` folder you downloaded
 5. The Slack Share icon should appear in your toolbar
-
-![Chrome Extensions Page](docs/chrome-extensions.png)
 
 #### Vivaldi
 
 1. Open Vivaldi and go to `vivaldi://extensions/`
 2. Enable **Developer mode** (toggle in the top-right corner)
 3. Click **Load unpacked**
-4. Select the `extension` folder you unzipped
+4. Select the `extension` folder you downloaded
 5. The Slack Share icon should appear in your toolbar
 
 #### Microsoft Edge
@@ -49,7 +47,7 @@ Download and unzip the `slack-share-extension.zip` file to a folder on your comp
 1. Open Edge and go to `edge://extensions/`
 2. Enable **Developer mode** (toggle in the left sidebar)
 3. Click **Load unpacked**
-4. Select the `extension` folder you unzipped
+4. Select the `extension` folder you downloaded
 5. The Slack Share icon should appear in your toolbar
 
 #### Brave
@@ -57,7 +55,7 @@ Download and unzip the `slack-share-extension.zip` file to a folder on your comp
 1. Open Brave and go to `brave://extensions/`
 2. Enable **Developer mode** (toggle in the top-right corner)
 3. Click **Load unpacked**
-4. Select the `extension` folder you unzipped
+4. Select the `extension` folder you downloaded
 5. The Slack Share icon should appear in your toolbar
 
 ---
@@ -78,8 +76,9 @@ To keep the extension icon visible in your toolbar:
 2. You'll see "Setup Required" - click **Open Settings**
 3. The Worker URL is pre-configured. Enter the **API Key** provided by your admin.
 4. Click **Test Connection** to verify it works
-5. Select your **default channel** from the dropdown
+5. The default channel is set to **#net-pr-alert** (you can change it if needed)
 6. (Optional) Enable/disable the right-click context menu
+7. (Optional) Choose your preferred theme (Light/Dark)
 
 ---
 
@@ -97,7 +96,7 @@ To keep the extension icon visible in your toolbar:
 
 Press **Ctrl+Shift+S** (Windows/Linux) or **Cmd+Shift+S** (Mac) to instantly share to your default channel.
 
-> 💡 To change the shortcut: Go to `chrome://extensions/shortcuts`
+> 💡 **To change the shortcut:** Go to `chrome://extensions/shortcuts`
 
 ### Option 3: Right-Click Menu
 
@@ -117,8 +116,8 @@ Access settings anytime:
 
 | Setting | Description |
 |---------|-------------|
-| **Worker URL** | The server URL (pre-configured) |
-| **API Key** | Your team's API key (ask your admin) |
+| **Worker URL** | The server URL (provided by your admin) |
+| **API Key** | Your team's API key (provided by your admin) |
 | **Default Channel** | Pre-selected channel when sharing |
 | **Context Menu** | Enable/disable right-click "Share to Slack" |
 | **Theme** | Switch between Light and Dark mode |
@@ -131,8 +130,8 @@ Access settings anytime:
 Make sure you've entered both the Worker URL and API Key in Settings.
 
 ### "Connection failed"
+- Check that the Worker URL is correct (no typos)
 - Check that the API Key is correct (case-sensitive)
-- Don't modify the Worker URL unless instructed by your admin
 - Contact your admin if the problem persists
 
 ### Screenshot is blank or missing
@@ -144,7 +143,7 @@ Some pages block screenshots for security reasons:
 Try sharing a regular webpage instead.
 
 ### "Failed to load channels"
-The Slack bot might not have access to channels. Contact your admin.
+The Slack bot might not have access to the channels. Contact your admin.
 
 ### Extension disappeared from toolbar
 1. Go to `chrome://extensions/`
@@ -168,4 +167,4 @@ Contact your team admin or IT support if you have issues with:
 
 ---
 
-*Slack Share Extension v1.0.0*
+*Slack Share Extension - [GitHub](https://github.com/your-org/slack-share-extension)*
