@@ -43,7 +43,7 @@ let state = {
 const DEFAULT_SETTINGS = {
   workerUrl: 'https://slack-share-proxy.tasteray.workers.dev',
   apiKey: '',
-  defaultChannel: '',
+  defaultChannel: 'net-pr-alert',
   defaultChannelId: '',
   enableContextMenu: true,
   theme: 'light',
