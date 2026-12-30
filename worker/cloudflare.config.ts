@@ -5,10 +5,11 @@ export default defineConfig({
     name: 'slack-share-proxy',
     compatibilityDate: '2024-04-03', // the oldest date `cf dev` can run
     entrypoint: 'src/index.js',
+    // `npm run tail` streams only what Workers Logs records.
+    observability: { enabled: true },
     env: {
       // Default channel name (without #): customize for your organization.
       DEFAULT_CHANNEL: bindings.text('general'),
-      // Secrets, set with `cf workers secrets update <NAME> --worker slack-share-proxy`.
       SLACK_BOT_TOKEN: bindings.secret(),
       API_KEY: bindings.secret(),
     },

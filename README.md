@@ -37,7 +37,7 @@ The Cloudflare Worker acts as a secure proxy, keeping your Slack Bot Token safe 
 
 1. **Slack App** with a Bot Token and required scopes
 2. **Cloudflare Account** (free tier works)
-3. **Node.js** (v18+)
+3. **Node.js** (v22.19+)
 
 ### 1. Create a Slack App
 
@@ -64,13 +64,18 @@ npm install
 # Login to Cloudflare
 npx cf auth login
 
-# Set your secrets
-npx cf workers secrets update SLACK_BOT_TOKEN --worker slack-share-proxy   # Paste your xoxb-... token
-npx cf workers secrets update API_KEY --worker slack-share-proxy           # Generate one: openssl rand -hex 32
+# Put your secrets in .dev.vars (gitignored; local dev reads it too):
+#   SLACK_BOT_TOKEN=xoxb-...
+#   API_KEY=...            # generate one: openssl rand -hex 32
 
-# Deploy
+# First deploy: creates the Worker together with its secrets
+npm run deploy -- --secrets-file .dev.vars
+
+# Later deploys keep them
 npm run deploy
 ```
+
+To change a secret later: `npx cf workers secrets update API_KEY --worker slack-share-proxy`.
 
 Note the worker URL (e.g., `https://slack-share-proxy.your-subdomain.workers.dev`)
 
