@@ -62,11 +62,11 @@ cd slack-share-extension/worker
 npm install
 
 # Login to Cloudflare
-npx wrangler login
+npx cf auth login
 
 # Set your secrets
-npx wrangler secret put SLACK_BOT_TOKEN    # Paste your xoxb-... token
-npx wrangler secret put API_KEY            # Generate one: openssl rand -hex 32
+npx cf workers secrets update SLACK_BOT_TOKEN --worker slack-share-proxy   # Paste your xoxb-... token
+npx cf workers secrets update API_KEY --worker slack-share-proxy           # Generate one: openssl rand -hex 32
 
 # Deploy
 npm run deploy
@@ -103,11 +103,10 @@ node create-icons.js
 
 ### Worker Configuration
 
-Edit `worker/wrangler.toml` to customize:
+Edit `worker/cloudflare.config.ts` to customize:
 
-```toml
-[vars]
-DEFAULT_CHANNEL = "general"  # Your default channel name
+```ts
+DEFAULT_CHANNEL: bindings.text('general'), // Your default channel name
 ```
 
 ### Extension Settings
@@ -208,7 +207,7 @@ slack-share-extension/
 │   ├── options.*          # Settings page
 │   └── icons/             # Extension icons
 ├── worker/
-│   ├── wrangler.toml      # Cloudflare config
+│   ├── cloudflare.config.ts  # Cloudflare config
 │   ├── package.json       # Dependencies
 │   └── src/index.js       # Worker code
 ├── INSTALL.md             # User installation guide
