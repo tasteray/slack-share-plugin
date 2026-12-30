@@ -37,7 +37,7 @@ The Cloudflare Worker acts as a secure proxy, keeping your Slack Bot Token safe 
 
 1. **Slack App** with a Bot Token and required scopes
 2. **Cloudflare Account** (free tier works)
-3. **Node.js** (v18+)
+3. **Node.js** (v22.19+)
 
 ### 1. Create a Slack App
 
@@ -62,15 +62,20 @@ cd slack-share-extension/worker
 npm install
 
 # Login to Cloudflare
-npx wrangler login
+npx cf auth login
 
-# Set your secrets
-npx wrangler secret put SLACK_BOT_TOKEN    # Paste your xoxb-... token
-npx wrangler secret put API_KEY            # Generate one: openssl rand -hex 32
+# Put your secrets in .dev.vars (gitignored; local dev reads it too):
+#   SLACK_BOT_TOKEN=xoxb-...
+#   API_KEY=...            # generate one: openssl rand -hex 32
 
-# Deploy
+# First deploy: creates the Worker together with its secrets
+npm run deploy -- --secrets-file .dev.vars
+
+# Later deploys keep them
 npm run deploy
 ```
+
+To change a secret later: `npx cf workers secrets update API_KEY --worker slack-share-proxy`.
 
 Note the worker URL (e.g., `https://slack-share-proxy.your-subdomain.workers.dev`)
 
@@ -103,11 +108,10 @@ node create-icons.js
 
 ### Worker Configuration
 
-Edit `worker/wrangler.toml` to customize:
+Edit `worker/cloudflare.config.ts` to customize:
 
-```toml
-[vars]
-DEFAULT_CHANNEL = "general"  # Your default channel name
+```ts
+DEFAULT_CHANNEL: bindings.text('general'), // Your default channel name
 ```
 
 ### Extension Settings
@@ -208,7 +212,7 @@ slack-share-extension/
 │   ├── options.*          # Settings page
 │   └── icons/             # Extension icons
 ├── worker/
-│   ├── wrangler.toml      # Cloudflare config
+│   ├── cloudflare.config.ts  # Cloudflare config
 │   ├── package.json       # Dependencies
 │   └── src/index.js       # Worker code
 ├── INSTALL.md             # User installation guide
