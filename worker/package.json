@@ -4,7 +4,7 @@
   "description": "Cloudflare Worker proxy for Slack Share extension",
   "main": "src/index.js",
   "scripts": {
-    "dev": "cf dev",
+    "dev": "cf dev --port 8787",
     "deploy": "cf deploy",
     "tail": "cf observability tail --worker slack-share-proxy",
     "build": "cf build"
